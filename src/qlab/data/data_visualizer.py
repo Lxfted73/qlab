@@ -99,7 +99,19 @@ if __name__ == "__main__":
         print(f"Error: {e}")
 
     # Visualize for a sample of other tickers
-    sample_tickers = ['AAPL', 'MSFT', 'GOOGL']
+    sample_tickers = [
+        'AAPL', 'MSFT', 'AMZN', 'GOOGL', 'META',  # Tech
+        'JPM', 'BAC', 'WFC', 'C', 'GS',          # Financials
+        'JNJ', 'PFE', 'MRK', 'ABBV', 'BMY',      # Healthcare
+        'XOM', 'CVX', 'COP', 'SLB', 'OXY',       # Energy
+        'WMT', 'PG', 'KO', 'PEP', 'COST',        # Consumer Staples
+        'NKE', 'MCD', 'SBUX', 'TGT', 'HD',       # Consumer Discretionary
+        'BA', 'LMT', 'RTX', 'CAT', 'DE',         # Industrials
+        'T', 'VZ', 'CMCSA', 'DIS', 'NFLX',       # Communication Services
+        'UNP', 'UPS', 'FDX', 'CSX', 'NSC',       # Transportation
+        'MMM', 'GE', 'HON', 'DOW', 'DD'          # Materials/Industrials
+    ]
+
     for ticker in sample_tickers:
         try:
             plot_path = visualizer.visualize(ticker, asset_class="equities")

@@ -173,16 +173,16 @@ if __name__ == "__main__":
 
     # List of ~50 diverse U.S. stocks for testing (S&P 500 components, various sectors)
     stock_tickers = [
-        'AAPL', 'MSFT', 'AMZN', 'GOOGL', 'META'  # Tech
-        # 'JPM', 'BAC', 'WFC', 'C', 'GS',          # Financials
-        # 'JNJ', 'PFE', 'MRK', 'ABBV', 'BMY',      # Healthcare
-        # 'XOM', 'CVX', 'COP', 'SLB', 'OXY',       # Energy
-        # 'WMT', 'PG', 'KO', 'PEP', 'COST',        # Consumer Staples
-        # 'NKE', 'MCD', 'SBUX', 'TGT', 'HD',       # Consumer Discretionary
-        # 'BA', 'LMT', 'RTX', 'CAT', 'DE',         # Industrials
-        # 'T', 'VZ', 'CMCSA', 'DIS', 'NFLX',       # Communication Services
-        # 'UNP', 'UPS', 'FDX', 'CSX', 'NSC',       # Transportation
-        # 'MMM', 'GE', 'HON', 'DOW', 'DD'          # Materials/Industrials
+        'AAPL', 'MSFT', 'AMZN', 'GOOGL', 'META',  # Tech
+        'JPM', 'BAC', 'WFC', 'C', 'GS',          # Financials
+        'JNJ', 'PFE', 'MRK', 'ABBV', 'BMY',      # Healthcare
+        'XOM', 'CVX', 'COP', 'SLB', 'OXY',       # Energy
+        'WMT', 'PG', 'KO', 'PEP', 'COST',        # Consumer Staples
+        'NKE', 'MCD', 'SBUX', 'TGT', 'HD',       # Consumer Discretionary
+        'BA', 'LMT', 'RTX', 'CAT', 'DE',         # Industrials
+        'T', 'VZ', 'CMCSA', 'DIS', 'NFLX',       # Communication Services
+        'UNP', 'UPS', 'FDX', 'CSX', 'NSC',       # Transportation
+        'MMM', 'GE', 'HON', 'DOW', 'DD'          # Materials/Industrials
     ]
 
     # Fetch multiple stocks from 2000 onward with rate limiting
@@ -197,8 +197,7 @@ if __name__ == "__main__":
             store.write(ticker, df, asset_class="equities")  # Persist to DataStore
 
     # Verify a sample query from DataStore
-    sample_tickers = ['AAPL', 'JPM', 'JNJ']
-    for ticker in sample_tickers:
+    for ticker in data.items():
         try:
             result = store.query(ticker, start='2000-01-01', end='2000-12-31', asset_class="equities")
             print(f"\nQueried {ticker} (equities) Data (2000):")
